@@ -28,7 +28,7 @@ app.use(cabecerasSeguras);
 // de sesión (ww_token); por eso el origin NUNCA puede ser '*' cuando se usan
 // credenciales: debe ser la URL exacta del frontend.
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://https://waterzumpango-9yg8.onrender.com/:5173',
+  origin: process.env.FRONTEND_URL || 'origin: 'https://waterzumpango.onrender.com'',
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
