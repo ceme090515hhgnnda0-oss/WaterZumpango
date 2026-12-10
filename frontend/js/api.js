@@ -3,7 +3,7 @@
 
 const URL_LOCAL = 'http://localhost:4000/api';
 // Cuando despliegues el backend en Render, pega aquí su URL pública (manteniendo '/api' al final):
-const URL_RENDER = 'https://waterzumpango-9yg8.onrender.com/api';
+const URL_RENDER = 'https://waterzumpango.onrender.com';
 
 const esEntornoLocal =
   window.location.hostname === 'localhost' ||
