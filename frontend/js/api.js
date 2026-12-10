@@ -1,7 +1,16 @@
 // js/api.js
 // Punto único para hablar con el backend por HTTP (fetch), sin recargar la página.
 
-const API_BASE_URL = 'http://localhost:4000/api';
+const URL_LOCAL = 'http://localhost:4000/api';
+// Cuando despliegues el backend en Render, pega aquí su URL pública (manteniendo '/api' al final):
+const URL_RENDER = 'https://waterzumpango-api.onrender.com/api';
+
+const esEntornoLocal =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1' ||
+  window.location.protocol === 'file:';
+
+const API_BASE_URL = esEntornoLocal ? URL_LOCAL : URL_RENDER;
 
 /**
  * Hace una petición a la API y devuelve el JSON ya parseado.
@@ -21,18 +30,35 @@ async function peticionApi(ruta, metodo = 'GET', datos = null, conToken = false)
   const opciones = { method: metodo, headers };
   if (datos) opciones.body = JSON.stringify(datos);
 
-  const respuesta = await fetch(`${API_BASE_URL}${ruta}`, opciones);
+  let respuesta;
+  try {
+    respuesta = await fetch(`${API_BASE_URL}${ruta}`, opciones);
+  } catch (errorRed) {
+    throw new Error('No se pudo conectar con el servidor. Si está iniciando en Render, espera unos segundos e intenta de nuevo.');
+  }
+
   const cuerpo = await respuesta.json().catch(() => ({}));
+
+  if (respuesta.status === 401 && conToken) {
+    localStorage.removeItem('ww_token');
+    localStorage.removeItem('ww_nombre');
+    const enSubcarpeta =
+      window.location.pathname.includes('/herramientas/') ||
+      window.location.pathname.includes('/huella-hidrica/');
+    window.location.replace(enSubcarpeta ? '../login.html' : 'login.html');
+    throw new Error('Tu sesión ha expirado. Inicia sesión nuevamente.');
+  }
 
   if (!respuesta.ok) {
     const error = new Error(cuerpo.mensaje || 'Ocurrió un error en la petición.');
     error.detalles = cuerpo;
     throw error;
   }
+
   return cuerpo;
 }
 
-// Pequeño objeto con todos los endpoints ya mapeados, para usarlos cómodamente
+// Objeto con todos los endpoints mapeados
 const ApiWaterzumpango = {
   registrar: (datos) => peticionApi('/auth/registro', 'POST', datos),
   login: (datos) => peticionApi('/auth/login', 'POST', datos),

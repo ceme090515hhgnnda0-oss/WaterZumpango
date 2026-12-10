@@ -5,6 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Iniciar sesión | Waterzumpango</title>
 <link rel="stylesheet" href="css/styles.css">
+
+<style>
+  .auth-caja {
+    border: 1px solid #dcecf3;
+  }
+
+  .input-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-password-wrap input {
+    width: 100%;
+    padding-right: 2.8rem;
+  }
+
+  .btn-ver-pass {
+    position: absolute;
+    right: 0.7rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .btn-ver-pass:hover {
+    color: var(--azul-principal);
+    background-color: rgba(14, 123, 178, 0.08);
+  }
+
+  .recordar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .recordar-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gris-texto);
+    user-select: none;
+  }
+
+  .recordar-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--verde-accion);
+    cursor: pointer;
+  }
+
+  .cookie-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    background: var(--celeste-fondo);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+
+  /* Compatibilidad con Modo Oscuro (Cookie) */
+  body.modo-oscuro .auth-caja {
+    border-color: #263548;
+  }
+
+  body.modo-oscuro .btn-ver-pass {
+    color: #94a3b8;
+  }
+
+  body.modo-oscuro .btn-ver-pass:hover {
+    color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.12);
+  }
+
+  body.modo-oscuro .recordar-label,
+  body.modo-oscuro .auth-pie {
+    color: #e2e8f0;
+  }
+
+  body.modo-oscuro .auth-pie a {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .cookie-tag {
+    background: #1e3a5f;
+    color: #7dd3fc;
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +132,8 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
@@ -53,8 +152,24 @@
       </div>
       <div class="campo">
         <label for="login-password">Contraseña</label>
-        <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+        <div class="input-password-wrap">
+          <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+          <button type="button" class="btn-ver-pass" data-target="login-password" aria-label="Mostrar u ocultar contraseña" title="Mostrar contraseña">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
         <span class="mensaje-error"></span>
+      </div>
+
+      <div class="recordar-wrap">
+        <label class="recordar-label" for="recordar-usuario">
+          <input type="checkbox" id="recordar-usuario">
+          <span>Recordar mi correo</span>
+        </label>
+        <span class="cookie-tag">Cookie 30 días</span>
       </div>
 
       <p class="mensaje-error-general mensaje-error" style="margin-bottom:1rem;"></p>
@@ -70,5 +185,72 @@
 <script src="js/api.js"></script>
 <script src="js/main.js"></script>
 <script src="js/auth.js"></script>
+
+<script>
+  (function () {
+    // 1. Mostrar / ocultar contraseña
+    const iconoOjoAbierto = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>`;
+    const iconoOjoCerrado = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+      </svg>`;
+
+    document.querySelectorAll('.btn-ver-pass').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const esOculta = input.type === 'password';
+        input.type = esOculta ? 'text' : 'password';
+        btn.innerHTML = esOculta ? iconoOjoCerrado : iconoOjoAbierto;
+        btn.title = esOculta ? 'Ocultar contraseña' : 'Mostrar contraseña';
+      });
+    });
+
+    // 2. Cookie para "Recordar usuario" con expiración de 30 días
+    function setCookieLogin(nombre, valor, dias) {
+      const fecha = new Date();
+      fecha.setTime(fecha.getTime() + dias * 24 * 60 * 60 * 1000);
+      document.cookie =
+        nombre + "=" + encodeURIComponent(valor) + ";expires=" + fecha.toUTCString() + ";path=/;SameSite=Lax";
+    }
+
+    function getCookieLogin(nombre) {
+      const buscado = nombre + "=";
+      const partes = document.cookie.split(";");
+      for (let i = 0; i < partes.length; i++) {
+        const c = partes[i].trim();
+        if (c.indexOf(buscado) === 0) {
+          return decodeURIComponent(c.substring(buscado.length));
+        }
+      }
+      return "";
+    }
+
+    const inputEmail = document.getElementById("login-email");
+    const checkRecordar = document.getElementById("recordar-usuario");
+    const formLogin = document.getElementById("form-login");
+
+    const correoGuardado = getCookieLogin("usuario_recordado");
+    if (correoGuardado && inputEmail && checkRecordar) {
+      inputEmail.value = correoGuardado;
+      checkRecordar.checked = true;
+    }
+
+    if (formLogin) {
+      formLogin.addEventListener("submit", () => {
+        if (checkRecordar.checked && inputEmail.value.trim() !== "") {
+          setCookieLogin("usuario_recordado", inputEmail.value.trim(), 30);
+        } else {
+          setCookieLogin("usuario_recordado", "", -1);
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>

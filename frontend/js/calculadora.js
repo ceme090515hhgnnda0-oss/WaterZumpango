@@ -21,7 +21,10 @@ function inicializarCalculadora(idFormulario, funcionApi) {
     camposNumericos.forEach((input) => {
       const error = input.closest('.campo').querySelector('.mensaje-error');
       if (input.value === '' || Number(input.value) < 0) {
-        if (error) { error.textContent = 'Ingresa un valor válido (0 o mayor).'; error.classList.add('visible'); }
+        if (error) {
+          error.textContent = 'Ingresa un valor válido (0 o mayor).';
+          error.classList.add('visible');
+        }
         input.style.borderColor = '#c0392b';
         valido = false;
       } else if (error) {
@@ -33,7 +36,9 @@ function inicializarCalculadora(idFormulario, funcionApi) {
 
     // Arma el objeto con todos los campos del formulario (inputs y selects)
     const datos = {};
-    new FormData(formulario).forEach((valor, clave) => { datos[clave] = valor; });
+    new FormData(formulario).forEach((valor, clave) => {
+      datos[clave] = valor;
+    });
 
     const boton = formulario.querySelector('button[type="submit"]');
     boton.disabled = true;
@@ -57,16 +62,19 @@ function pintarResultado(caja, resultado) {
     moderado: 'badge-moderado',
     alto: 'badge-alto',
     'muy alto': 'badge-muy-alto'
-  }[resultado.nivel];
+  }[resultado.nivel] || 'badge-moderado';
 
   caja.innerHTML = `
     <p>Tu consumo estimado es de:</p>
     <div class="litros-grandes">${resultado.litrosDia.toLocaleString('es-MX')} L / día</div>
     <p style="margin: 0.5rem 0 1rem;">equivalente a <strong>${resultado.litrosAnio.toLocaleString('es-MX')} litros al año</strong></p>
     <span class="badge-nivel ${claseBadge}">Nivel de consumo: ${resultado.nivel}</span>
-    <p style="margin-top:1.2rem; font-size:0.9rem;">
+    <p style="margin-top:0.85rem; font-size:0.85rem; color:var(--verde-accion); font-weight:600;">
+      ✓ Resultado guardado en tu cuenta.
+    </p>
+    <p style="margin-top:0.9rem; font-size:0.9rem;">
       Pequeños cambios en tu rutina pueden reducir significativamente este número.
-      Visita nuestra sección de <a href="herramientas/evaluacion-huella.html" style="color:var(--azul-principal); font-weight:700;">evaluación de la huella hídrica</a> para más recomendaciones.
+      Visita nuestra sección de <a href="evaluacion-huella.html" style="color:var(--azul-principal); font-weight:700;">evaluación de la huella hídrica</a> para más recomendaciones.
     </p>
   `;
   caja.classList.add('visible');

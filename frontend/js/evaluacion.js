@@ -48,31 +48,39 @@ document.addEventListener('DOMContentLoaded', inicializarQuiz);
 
 function inicializarQuiz() {
   const contenedor = document.getElementById('quiz-evaluacion');
-  if (!contenedor) return;
+  const formulario = document.getElementById('form-evaluacion');
+  if (!contenedor || !formulario) return;
 
-  const respuestas = new Array(PREGUNTAS_EVALUACION.length).fill(null);
-
-  contenedor.innerHTML = PREGUNTAS_EVALUACION.map((pregunta, indicePregunta) => `
+  contenedor.innerHTML =
+    PREGUNTAS_EVALUACION.map(
+      (pregunta, indicePregunta) => `
     <div class="campo">
       <label>${indicePregunta + 1}. ${pregunta.texto}</label>
-      ${pregunta.opciones.map((opcion, indiceOpcion) => `
+      ${pregunta.opciones
+        .map(
+          (opcion) => `
         <label style="display:flex; align-items:center; gap:0.5rem; font-weight:400; margin:0.4rem 0; cursor:pointer;">
           <input type="radio" name="pregunta-${indicePregunta}" value="${opcion.puntos}" required>
           ${opcion.texto}
         </label>
-      `).join('')}
+      `
+        )
+        .join('')}
     </div>
-  `).join('') + `<button type="submit" class="btn btn-primario" style="width:100%;">Ver mi resultado</button>`;
+  `
+    ).join('') + `<button type="submit" class="btn btn-primario" style="width:100%;">Ver mi resultado</button>`;
 
-  const formulario = document.getElementById('form-evaluacion');
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
 
     let total = 0;
     let completo = true;
-    PREGUNTAS_EVALUACION.forEach((pregunta, indice) => {
+    PREGUNTAS_EVALUACION.forEach((_, indice) => {
       const seleccionado = formulario.querySelector(`input[name="pregunta-${indice}"]:checked`);
-      if (!seleccionado) { completo = false; return; }
+      if (!seleccionado) {
+        completo = false;
+        return;
+      }
       total += Number(seleccionado.value);
     });
 
@@ -81,37 +89,58 @@ function inicializarQuiz() {
       return;
     }
 
-    mostrarResultadoQuiz(total);
+    mostrarResultadoQuiz(total, formulario);
   });
 }
 
-function mostrarResultadoQuiz(puntaje) {
+function mostrarResultadoQuiz(puntaje, formulario) {
   const maximo = PREGUNTAS_EVALUACION.length * 3;
   const caja = document.getElementById('resultado-evaluacion');
+  const nombreUsuario = (localStorage.getItem('ww_nombre') || '').split(' ')[0];
 
   let nivel, mensaje, clase;
   const porcentaje = (puntaje / maximo) * 100;
 
   if (porcentaje >= 75) {
-    nivel = 'Muy sostenible'; clase = 'badge-bajo';
+    nivel = 'Muy sostenible';
+    clase = 'badge-bajo';
     mensaje = 'Tus hábitos ya cuidan el agua de forma ejemplar. ¡Sigue así y comparte tus prácticas con tu comunidad!';
   } else if (porcentaje >= 50) {
-    nivel = 'Sostenible'; clase = 'badge-moderado';
+    nivel = 'Sostenible';
+    clase = 'badge-moderado';
     mensaje = 'Vas por buen camino. Con algunos ajustes pequeños en tu rutina puedes reducir aún más tu impacto.';
   } else if (porcentaje >= 25) {
-    nivel = 'Poco sostenible'; clase = 'badge-alto';
+    nivel = 'Poco sostenible';
+    clase = 'badge-alto';
     mensaje = 'Hay varias oportunidades de mejora. Revisa nuestras guías de ahorro para empezar hoy mismo.';
   } else {
-    nivel = 'Necesita atención urgente'; clase = 'badge-muy-alto';
+    nivel = 'Necesita atención urgente';
+    clase = 'badge-muy-alto';
     mensaje = 'Tu consumo de agua es muy alto. Te recomendamos usar nuestra calculadora para identificar dónde ahorrar.';
   }
 
+  const encabezado = nombreUsuario
+    ? `<p><strong>${nombreUsuario}</strong>, obtuviste <strong>${puntaje} de ${maximo} puntos</strong></p>`
+    : `<p>Obtuviste <strong>${puntaje} de ${maximo} puntos</strong></p>`;
+
   caja.innerHTML = `
-    <p>Obtuviste <strong>${puntaje} de ${maximo} puntos</strong></p>
+    ${encabezado}
     <span class="badge-nivel ${clase}" style="margin:0.8rem 0; display:inline-block;">${nivel}</span>
     <p style="margin-top:0.8rem;">${mensaje}</p>
-    <a href="calculadora-personal.html" class="btn btn-outline" style="margin-top:1.2rem;">Calcular mi huella hídrica exacta</a>
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.2rem;">
+      <a href="calculadora-personal.html" class="btn btn-primario">Calcular mi huella hídrica exacta</a>
+      <button type="button" id="btn-reiniciar-quiz" class="btn btn-outline">Volver a contestar</button>
+    </div>
   `;
   caja.classList.add('visible');
   caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const btnReiniciar = document.getElementById('btn-reiniciar-quiz');
+  if (btnReiniciar && formulario) {
+    btnReiniciar.addEventListener('click', () => {
+      formulario.reset();
+      caja.classList.remove('visible');
+      formulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 }

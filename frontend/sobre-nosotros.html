@@ -5,6 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sobre nosotros | Waterzumpango</title>
 <link rel="stylesheet" href="css/styles.css">
+
+<style>
+  .hero-nosotros {
+    min-height: 55vh;
+    background:
+      linear-gradient(180deg, rgba(6, 58, 94, 0.82), rgba(6, 58, 94, 0.65)),
+      url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  }
+
+  .etiqueta-seccion {
+    display: inline-block;
+    background: var(--celeste-fondo);
+    color: var(--azul-principal);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+  }
+
+  .titulo-nosotros {
+    color: var(--azul-profundo);
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .imagen-historia {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+
+  .imagen-panorama {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+
+  /* Compatibilidad con Modo Oscuro (Cookie) */
+  body.modo-oscuro .etiqueta-seccion {
+    background-color: #1e3a5f;
+    color: #7dd3fc;
+  }
+
+  body.modo-oscuro .titulo-nosotros {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .hero-nosotros h1,
+  body.modo-oscuro .hero-nosotros p {
+    color: #ffffff !important;
+  }
+</style>
 </head>
 <body>
 
@@ -33,14 +91,14 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
 </header>
 
-<section class="hero" style="min-height:55vh; background: linear-gradient(180deg, rgba(6,58,94,0.8), rgba(6,58,94,0.6)), url('https://images.unsplash.com/photo-1532191991-fc7d6d4d4d5f?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;">
+<section class="hero hero-nosotros">
   <div class="contenedor hero-contenido">
     <h1>Sobre nosotros</h1>
     <p>Somos Waterzumpango: una red que conecta organizaciones, profesionales en huella hídrica y donantes comprometidos con el futuro del agua.</p>
@@ -50,12 +108,18 @@
 <section class="seccion">
   <div class="contenedor grid-2">
     <div>
-      <h2 style="color:var(--azul-profundo); font-size:1.9rem; margin-bottom:1rem;">Nuestra historia</h2>
+      <span class="etiqueta-seccion">Quiénes somos</span>
+      <h2 class="titulo-nosotros">Nuestra historia</h2>
       <p style="margin-bottom:1rem;">Waterzumpango nació de la inquietud de un grupo de profesionales que, tras documentar el acelerado deterioro de las cuencas locales, decidieron unir esfuerzos para traducir datos técnicos sobre huella hídrica en información accesible para cualquier persona.</p>
       <p style="margin-bottom:1rem;">Lo que comenzó como pequeños talleres comunitarios se transformó en una red nacional de organizaciones asociadas, escuelas y donantes que hoy sostienen nuestros programas de educación, investigación y herramientas digitales gratuitas.</p>
       <p>Desde entonces, miles de personas han calculado su huella hídrica con nosotros y cientos de instituciones han adoptado prácticas más responsables en el uso del agua.</p>
     </div>
-    <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?q=80&w=800&auto=format&fit=crop" alt="Equipo trabajando por el cuidado del agua" style="border-radius: var(--radio); box-shadow: var(--sombra);">
+    <img
+      class="imagen-historia"
+      src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?q=80&w=800&auto=format&fit=crop"
+      alt="Equipo trabajando por el cuidado del agua"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230e7bb2%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2228%22%3E%F0%9F%92%A7 Nuestra Historia%3C/text%3E%3C/svg%3E';"
+    >
   </div>
 </section>
 
@@ -67,22 +131,37 @@
     </div>
     <div class="grid-3">
       <div class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600&auto=format&fit=crop" alt="Educación">
+        <img
+          src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600&auto=format&fit=crop"
+          alt="Educación"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22 viewBox=%220 0 600 360%22%3E%3Crect width=%22600%22 height=%22360%22 fill=%22%230e7bb2%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22%3E%F0%9F%93%9A Educar%3C/text%3E%3C/svg%3E';"
+        >
         <div class="tarjeta-cuerpo">
+          <span class="etiqueta">Conciencia</span>
           <h3>Educar</h3>
           <p>Hacer accesible el concepto de huella hídrica a través de herramientas interactivas, contenido claro y programas escolares.</p>
         </div>
       </div>
       <div class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop" alt="Medición">
+        <img
+          src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop"
+          alt="Medición"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22 viewBox=%220 0 600 360%22%3E%3Crect width=%22600%22 height=%22360%22 fill=%22%231fa37a%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22%3E%F0%9F%93%8A Medir%3C/text%3E%3C/svg%3E';"
+        >
         <div class="tarjeta-cuerpo">
+          <span class="etiqueta">Datos reales</span>
           <h3>Medir</h3>
           <p>Ofrecer calculadoras y herramientas de evaluación confiables para que cada persona y organización conozca su impacto real.</p>
         </div>
       </div>
       <div class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1498925008800-019c6d59d909?q=80&w=600&auto=format&fit=crop" alt="Acción comunitaria">
+        <img
+          src="https://images.unsplash.com/photo-1498925008800-019c6d59d909?q=80&w=600&auto=format&fit=crop"
+          alt="Acción comunitaria"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22 viewBox=%220 0 600 360%22%3E%3Crect width=%22600%22 height=%22360%22 fill=%22%23063a5e%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22%3E%F0%9F%8C%B1 Actuar%3C/text%3E%3C/svg%3E';"
+        >
         <div class="tarjeta-cuerpo">
+          <span class="etiqueta">Impacto local</span>
           <h3>Actuar</h3>
           <p>Impulsar proyectos locales de captación de agua y conservación, en alianza con escuelas, empresas y gobiernos.</p>
         </div>
@@ -93,11 +172,17 @@
 
 <section class="seccion">
   <div class="contenedor texto-centrado" style="max-width:800px; margin:0 auto;">
-    <h2 style="color:var(--azul-profundo); font-size:1.9rem; margin-bottom:1rem;">El problema no espera</h2>
+    <span class="etiqueta-seccion">Urgencia hídrica</span>
+    <h2 class="titulo-nosotros">El problema no espera</h2>
     <p>Cada año, más regiones enfrentan estrés hídrico severo. No se trata solo de estadísticas: son comunidades enteras que deben decidir entre regar sus cultivos o abastecer sus hogares. Por eso cada dato que compartimos busca una cosa: que entiendas tu papel en esta historia y actúes antes de que sea demasiado tarde.</p>
   </div>
   <div class="contenedor" style="margin-top:2.5rem;">
-    <img src="https://images.unsplash.com/photo-1465188162913-8fb5709d6523?q=80&w=1400&auto=format&fit=crop" alt="Río con bajo nivel de agua por la sequía" style="border-radius: var(--radio); box-shadow: var(--sombra); width:100%; max-height:420px; object-fit:cover;">
+    <img
+      class="imagen-panorama"
+      src="https://images.unsplash.com/photo-1465188162913-8fb5709d6523?q=80&w=1400&auto=format&fit=crop"
+      alt="Río con bajo nivel de agua por la sequía"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22420%22 viewBox=%220 0 1200 420%22%3E%3Crect width=%221200%22 height=%22420%22 fill=%22%23063a5e%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2228%22%3E%F0%9F%8C%8A Conservaci%C3%B3n de Cuencas H%C3%ADdricas%3C/text%3E%3C/svg%3E';"
+    >
   </div>
 </section>
 
@@ -149,7 +234,7 @@
     </div>
   </div>
   <div class="footer-inferior">
-    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+    <p>© 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
   </div>
 </footer>
 

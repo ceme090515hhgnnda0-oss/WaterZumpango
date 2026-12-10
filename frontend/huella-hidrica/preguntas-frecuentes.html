@@ -5,6 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Preguntas frecuentes | Waterzumpango</title>
 <link rel="stylesheet" href="../css/styles.css">
+
+<style>
+  .etiqueta-seccion {
+    display: inline-block;
+    background: var(--celeste-fondo);
+    color: var(--azul-principal);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+  }
+
+  .titulo-faq {
+    color: var(--azul-profundo);
+    font-size: 2.1rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .acordeon-item {
+    border: 1px solid #dcecf3;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .acordeon-item:hover {
+    border-color: var(--azul-principal);
+  }
+
+  .acordeon-item.abierto {
+    border-color: var(--verde-accion);
+  }
+
+  .acordeon-respuesta p {
+    border-top: 1px solid #e6f2f7;
+    padding-top: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .acordeon-respuesta a {
+    color: var(--azul-principal);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .tarjeta-siguiente-paso {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+    border-top: 4px solid var(--verde-accion);
+  }
+
+  /* Compatibilidad con Modo Oscuro (Cookie) */
+  body.modo-oscuro .etiqueta-seccion {
+    background-color: #1e3a5f;
+    color: #7dd3fc;
+  }
+
+  body.modo-oscuro .titulo-faq {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .acordeon-item {
+    border-color: #263548;
+  }
+
+  body.modo-oscuro .acordeon-item:hover,
+  body.modo-oscuro .acordeon-item.abierto {
+    border-color: #38bdf8;
+  }
+
+  body.modo-oscuro .acordeon-respuesta p {
+    border-top-color: #263548;
+  }
+
+  body.modo-oscuro .acordeon-respuesta a {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .tarjeta-siguiente-paso {
+    background: #162232;
+    color: #e2e8f0;
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +120,8 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="../login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="../registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="../login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="../registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
@@ -43,33 +130,49 @@
 <section class="seccion">
   <div class="contenedor" style="max-width:800px;">
     <div class="titulo-seccion">
-      <h1 style="color:var(--azul-profundo); font-size:2.1rem;">Preguntas frecuentes</h1>
-      <p>Resolvemos las dudas más comunes sobre huella hídrica y nuestra plataforma.</p>
+      <span class="etiqueta-seccion">Huella hídrica • Ayuda y soporte</span>
+      <h1 class="titulo-faq">Preguntas frecuentes</h1>
+      <p>Resolvemos las dudas más comunes sobre huella hídrica y nuestra plataforma. Haz clic en cada pregunta para desplegar la respuesta.</p>
     </div>
 
-    <div class="acordeon-item">
-      <button class="acordeon-pregunta">¿Qué es la huella hídrica? <span class="icono-acordeon">+</span></button>
-      <div class="acordeon-respuesta"><p>Es la cantidad total de agua dulce usada directa e indirectamente para producir los bienes y servicios que consumimos.</p></div>
+    <div id="lista-faq">
+      <div class="acordeon-item">
+        <button type="button" class="acordeon-pregunta">¿Qué es la huella hídrica? <span class="icono-acordeon">+</span></button>
+        <div class="acordeon-respuesta"><p>Es la cantidad total de agua dulce usada directa e indirectamente para producir los bienes y servicios que consumimos.</p></div>
+      </div>
+      <div class="acordeon-item">
+        <button type="button" class="acordeon-pregunta">¿Cómo se calcula mi huella hídrica personal? <span class="icono-acordeon">+</span></button>
+        <div class="acordeon-respuesta"><p>Usando nuestra <a href="../herramientas/calculadora-personal.html">calculadora personal</a>, que considera tu consumo directo en casa y tu consumo indirecto a través de alimentos, ropa y otros productos.</p></div>
+      </div>
+      <div class="acordeon-item">
+        <button type="button" class="acordeon-pregunta">¿Por qué es importante reducir mi huella hídrica? <span class="icono-acordeon">+</span></button>
+        <div class="acordeon-respuesta"><p>Porque el agua dulce es un recurso limitado y su uso excesivo afecta la disponibilidad para comunidades y ecosistemas enteros.</p></div>
+      </div>
+      <div class="acordeon-item">
+        <button type="button" class="acordeon-pregunta">¿Waterzumpango es una organización sin ánimo de lucro? <span class="icono-acordeon">+</span></button>
+        <div class="acordeon-respuesta"><p>Sí. Dependemos de nuestros donantes y organizaciones colaboradoras para sostener nuestra misión educativa.</p></div>
+      </div>
+      <div class="acordeon-item">
+        <button type="button" class="acordeon-pregunta">¿Necesito crear una cuenta para usar las calculadoras? <span class="icono-acordeon">+</span></button>
+        <div class="acordeon-respuesta"><p>No es obligatorio, pero si inicias sesión podrás guardar tu historial de resultados y ver tu progreso a lo largo del tiempo.</p></div>
+      </div>
+      <div class="acordeon-item">
+        <button type="button" class="acordeon-pregunta">¿Cómo puedo apoyar como donante u organización? <span class="icono-acordeon">+</span></button>
+        <div class="acordeon-respuesta"><p>Puedes <a href="../registro.html">registrarte</a> en la plataforma y escribirnos desde tu panel para conocer nuestras opciones de colaboración.</p></div>
+      </div>
     </div>
-    <div class="acordeon-item">
-      <button class="acordeon-pregunta">¿Cómo se calcula mi huella hídrica personal? <span class="icono-acordeon">+</span></button>
-      <div class="acordeon-respuesta"><p>Usando nuestra <a href="../herramientas/calculadora-personal.html">calculadora personal</a>, que considera tu consumo directo en casa y tu consumo indirecto a través de alimentos, ropa y otros productos.</p></div>
-    </div>
-    <div class="acordeon-item">
-      <button class="acordeon-pregunta">¿Por qué es importante reducir mi huella hídrica? <span class="icono-acordeon">+</span></button>
-      <div class="acordeon-respuesta"><p>Porque el agua dulce es un recurso limitado y su uso excesivo afecta la disponibilidad para comunidades y ecosistemas enteros.</p></div>
-    </div>
-    <div class="acordeon-item">
-      <button class="acordeon-pregunta">¿Waterzumpango es una organización sin ánimo de lucro? <span class="icono-acordeon">+</span></button>
-      <div class="acordeon-respuesta"><p>Sí. Dependemos de nuestros donantes y organizaciones colaboradoras para sostener nuestra misión educativa.</p></div>
-    </div>
-    <div class="acordeon-item">
-      <button class="acordeon-pregunta">¿Necesito crear una cuenta para usar las calculadoras? <span class="icono-acordeon">+</span></button>
-      <div class="acordeon-respuesta"><p>No es obligatorio, pero si inicias sesión podrás guardar tu historial de resultados y ver tu progreso a lo largo del tiempo.</p></div>
-    </div>
-    <div class="acordeon-item">
-      <button class="acordeon-pregunta">¿Cómo puedo apoyar como donante u organización? <span class="icono-acordeon">+</span></button>
-      <div class="acordeon-respuesta"><p>Puedes <a href="../registro.html">registrarte</a> en la plataforma y escribirnos desde tu panel para conocer nuestras opciones de colaboración.</p></div>
+  </div>
+</section>
+
+<section class="seccion seccion-alt">
+  <div class="contenedor texto-centrado">
+    <div class="tarjeta-siguiente-paso">
+      <h2 style="color:var(--azul-profundo); margin-bottom:0.8rem;">¿Tienes otra duda o quieres medir tu consumo?</h2>
+      <p style="max-width:560px; margin:0 auto 1.5rem;">Consulta los términos técnicos en nuestro glosario o prueba nuestras herramientas interactivas.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="glosario.html" class="btn btn-outline">Consultar glosario</a>
+        <a href="../herramientas/calculadora-personal.html" class="btn btn-primario">Calcular mi huella</a>
+      </div>
     </div>
   </div>
 </section>
@@ -114,7 +217,7 @@
     </div>
   </div>
   <div class="footer-inferior">
-    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+    <p>© 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
   </div>
 </footer>
 

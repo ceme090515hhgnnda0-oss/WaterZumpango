@@ -5,6 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora de huella hídrica ampliada | Waterzumpango</title>
 <link rel="stylesheet" href="../css/styles.css">
+
+<style>
+  .calc-badge-superior {
+    display: inline-block;
+    background: var(--celeste-fondo);
+    color: var(--azul-principal);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.3px;
+  }
+
+  .panel-calculadora {
+    max-width: 840px;
+    padding: 2.5rem;
+    border: 1px solid #e1eff5;
+  }
+
+  .bloque-calc {
+    background: #f8fcfe;
+    border: 1px solid #dcecf3;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .bloque-calc.indirecto {
+    background: #f5fbf8;
+    border-color: #d3eee3;
+  }
+
+  .bloque-calc-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--azul-profundo);
+    margin-bottom: 0.3rem;
+  }
+
+  .bloque-calc-desc {
+    font-size: 0.9rem;
+    color: #60727c;
+    margin-bottom: 1.3rem;
+  }
+
+  .input-con-unidad {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-con-unidad input {
+    padding-right: 5.5rem;
+    font-weight: 600;
+    color: var(--azul-profundo);
+    background: var(--blanco);
+  }
+
+  .unidad-tag {
+    position: absolute;
+    right: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    background: var(--celeste-fondo);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .bloque-calc.indirecto .unidad-tag {
+    color: var(--verde-accion-hover);
+    background: #e3f6ee;
+  }
+
+  .dato-referencia {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    color: #5c707a;
+  }
+
+  .nota-metodologia {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    background: var(--celeste-fondo);
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: var(--azul-profundo);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Compatibilidad con Modo Oscuro */
+  body.modo-oscuro .calc-badge-superior {
+    background: #1e3a5f;
+    color: #7dd3fc;
+  }
+
+  body.modo-oscuro .panel-calculadora {
+    border-color: #263548;
+  }
+
+  body.modo-oscuro .bloque-calc,
+  body.modo-oscuro .bloque-calc.indirecto {
+    background: #111c2b;
+    border-color: #263548;
+  }
+
+  body.modo-oscuro .bloque-calc-titulo {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .bloque-calc-desc,
+  body.modo-oscuro .dato-referencia {
+    color: #94a3b8;
+  }
+
+  body.modo-oscuro .unidad-tag,
+  body.modo-oscuro .bloque-calc.indirecto .unidad-tag {
+    background: #1e293b;
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .nota-metodologia {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +167,8 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="../login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="../registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="../login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="../registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
@@ -43,58 +177,110 @@
 <section class="seccion">
   <div class="contenedor">
     <div class="titulo-seccion">
-      <h1 style="color:var(--azul-profundo); font-size:2rem;">Calculadora de huella hídrica ampliada</h1>
-      <p>Incluye tu consumo directo en casa y tu consumo indirecto a través de alimentación y ropa.</p>
+      <span class="calc-badge-superior">Herramienta Interactiva • Cálculo Directo e Indirecto</span>
+      <h1 style="color:var(--azul-profundo); font-size:2.1rem; margin-bottom:0.6rem;">Calculadora de huella hídrica ampliada</h1>
+      <p>Evalúa tu consumo real combinando el agua que usas directamente en casa y el agua virtual detrás de tu alimentación y vestimenta.</p>
     </div>
 
     <form id="form-calc-ampliada" class="panel-calculadora">
-      <div class="fila-campos">
-        <div class="campo">
-          <label for="minutosDucha2">Minutos promedio por ducha</label>
-          <input type="number" id="minutosDucha2" name="minutosDucha" min="0" step="1" value="8" required>
-          <span class="mensaje-error"></span>
-        </div>
-        <div class="campo">
-          <label for="duchasDia2">Duchas por día</label>
-          <input type="number" id="duchasDia2" name="duchasDia" min="0" step="1" value="1" required>
-          <span class="mensaje-error"></span>
-        </div>
-      </div>
+      <!-- BLOQUE 1: CONSUMO DIRECTO -->
+      <div class="bloque-calc">
+        <div class="bloque-calc-titulo">🚿 1. Huella hídrica directa (Uso doméstico)</div>
+        <p class="bloque-calc-desc">Agua potable utilizada diariamente y semanalmente en tus actividades del hogar.</p>
 
-      <div class="fila-campos">
-        <div class="campo">
-          <label for="vecesInodoro2">Descargas de inodoro al día</label>
-          <input type="number" id="vecesInodoro2" name="vecesInodoro" min="0" step="1" value="5" required>
-          <span class="mensaje-error"></span>
-        </div>
-        <div class="campo">
-          <label for="cargasLavadora2">Cargas de lavadora por semana</label>
-          <input type="number" id="cargasLavadora2" name="cargasLavadora" min="0" step="1" value="3" required>
-          <span class="mensaje-error"></span>
-        </div>
-      </div>
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="minutosDucha2">Minutos promedio por ducha</label>
+            <div class="input-con-unidad">
+              <input type="number" id="minutosDucha2" name="minutosDucha" min="0" max="60" step="1" value="8" required>
+              <span class="unidad-tag">min</span>
+            </div>
+            <small class="dato-referencia">Referencia: ~12 litros por minuto en regadera estándar.</small>
+            <span class="mensaje-error"></span>
+          </div>
 
-      <div class="fila-campos">
-        <div class="campo">
+          <div class="campo">
+            <label for="duchasDia2">Duchas por día</label>
+            <div class="input-con-unidad">
+              <input type="number" id="duchasDia2" name="duchasDia" min="0" max="10" step="1" value="1" required>
+              <span class="unidad-tag">al día</span>
+            </div>
+            <small class="dato-referencia">Una ducha de 8 min equivale a ~96 litros de agua.</small>
+            <span class="mensaje-error"></span>
+          </div>
+        </div>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="vecesInodoro2">Descargas de inodoro al día</label>
+            <div class="input-con-unidad">
+              <input type="number" id="vecesInodoro2" name="vecesInodoro" min="0" max="30" step="1" value="5" required>
+              <span class="unidad-tag">veces/día</span>
+            </div>
+            <small class="dato-referencia">Referencia: ~7.5 litros por descarga promedio.</small>
+            <span class="mensaje-error"></span>
+          </div>
+
+          <div class="campo">
+            <label for="cargasLavadora2">Cargas de lavadora por semana</label>
+            <div class="input-con-unidad">
+              <input type="number" id="cargasLavadora2" name="cargasLavadora" min="0" max="20" step="1" value="3" required>
+              <span class="unidad-tag">cargas/sem</span>
+            </div>
+            <small class="dato-referencia">Referencia: ~65 litros por ciclo completo de lavado.</small>
+            <span class="mensaje-error"></span>
+          </div>
+        </div>
+
+        <div class="campo" style="margin-bottom:0;">
           <label for="cargasLavavajillas">Cargas de lavavajillas por semana</label>
-          <input type="number" id="cargasLavavajillas" name="cargasLavavajillas" min="0" step="1" value="2" required>
-          <span class="mensaje-error"></span>
-        </div>
-        <div class="campo">
-          <label for="porcionesCarneSemana">Porciones de carne roja por semana</label>
-          <input type="number" id="porcionesCarneSemana" name="porcionesCarneSemana" min="0" step="1" value="3" required>
+          <div class="input-con-unidad">
+            <input type="number" id="cargasLavavajillas" name="cargasLavavajillas" min="0" max="21" step="1" value="2" required>
+            <span class="unidad-tag">cargas/sem</span>
+          </div>
+          <small class="dato-referencia">Referencia: ~18 litros por ciclo (lavar a mano gasta hasta 40 L).</small>
           <span class="mensaje-error"></span>
         </div>
       </div>
 
-      <div class="campo">
-        <label for="prendasRopaMes">Prendas de ropa nuevas que compras al mes</label>
-        <input type="number" id="prendasRopaMes" name="prendasRopaMes" min="0" step="1" value="1" required>
-        <small>El agua "virtual" usada en la fabricación de textiles es una de las huellas indirectas más grandes.</small>
-        <span class="mensaje-error"></span>
+      <!-- BLOQUE 2: CONSUMO INDIRECTO -->
+      <div class="bloque-calc indirecto">
+        <div class="bloque-calc-titulo">🌍 2. Huella hídrica indirecta (Agua virtual)</div>
+        <p class="bloque-calc-desc">Agua necesaria para producir los alimentos y prendas que consumes habitualmente.</p>
+
+        <div class="fila-campos">
+          <div class="campo" style="margin-bottom:0;">
+            <label for="porcionesCarneSemana">Porciones de carne roja por semana</label>
+            <div class="input-con-unidad">
+              <input type="number" id="porcionesCarneSemana" name="porcionesCarneSemana" min="0" max="21" step="1" value="3" required>
+              <span class="unidad-tag">porc./sem</span>
+            </div>
+            <small class="dato-referencia">1 porción (150 g de res) requiere ≈ 2,310 litros de agua.</small>
+            <span class="mensaje-error"></span>
+          </div>
+
+          <div class="campo" style="margin-bottom:0;">
+            <label for="prendasRopaMes">Prendas de ropa nuevas al mes</label>
+            <div class="input-con-unidad">
+              <input type="number" id="prendasRopaMes" name="prendasRopaMes" min="0" max="50" step="1" value="1" required>
+              <span class="unidad-tag">prendas/mes</span>
+            </div>
+            <small class="dato-referencia">1 prenda de algodón requiere ≈ 2,700 litros en su fabricación.</small>
+            <span class="mensaje-error"></span>
+          </div>
+        </div>
       </div>
 
-      <button type="submit" class="btn btn-primario" style="width:100%;">Calcular mi huella hídrica ampliada</button>
+      <div class="nota-metodologia">
+        <span>ℹ️</span>
+        <div>
+          <strong>Dato de referencia:</strong> El consumo doméstico promedio en México es de <strong>150 a 200 litros/día</strong> por persona (CONAGUA), mientras que la huella hídrica total incluyendo alimentación y bienes supera los <strong>3,500 litros/día</strong>.
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primario" style="width:100%; font-size:1.05rem; padding:1rem;">
+        💧 Calcular mi huella hídrica ampliada
+      </button>
     </form>
 
     <div id="resultado-form-calc-ampliada" class="resultado-calculadora panel-calculadora"></div>
@@ -141,7 +327,7 @@
     </div>
   </div>
   <div class="footer-inferior">
-    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+    <p>© 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
   </div>
 </footer>
 

@@ -5,6 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¿Qué es la evaluación hídrica? | Waterzumpango</title>
 <link rel="stylesheet" href="../css/styles.css">
+
+<style>
+  .etiqueta-seccion {
+    display: inline-block;
+    background: var(--celeste-fondo);
+    color: var(--azul-principal);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+  }
+
+  .titulo-evaluacion {
+    color: var(--azul-profundo);
+    font-size: 2.1rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .imagen-destacada {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+
+  .enlace-destacado {
+    color: var(--azul-principal);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .paso-etiqueta {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--azul-principal);
+    margin-bottom: 0.4rem;
+  }
+
+  /* Compatibilidad con Modo Oscuro (Cookie) */
+  body.modo-oscuro .etiqueta-seccion {
+    background-color: #1e3a5f;
+    color: #7dd3fc;
+  }
+
+  body.modo-oscuro .titulo-evaluacion {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .enlace-destacado,
+  body.modo-oscuro .paso-etiqueta {
+    color: #38bdf8;
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +92,8 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="../login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="../registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="../login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="../registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
@@ -42,13 +101,18 @@
 
 <section class="seccion">
   <div class="contenedor grid-2">
-    <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?q=80&w=800&auto=format&fit=crop" alt="Analista revisando datos de agua">
+    <img
+      class="imagen-destacada"
+      src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=800&auto=format&fit=crop"
+      alt="Análisis y gestión sostenible de recursos hídricos"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230e7bb2%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2228%22%3E%F0%9F%92%A7 Evaluaci%C3%B3n H%C3%ADdrica%3C/text%3E%3C/svg%3E';"
+    >
     <div>
-      <span class="etiqueta" style="margin-bottom:0.8rem;">Huella hídrica</span>
-      <h1 style="color:var(--azul-profundo); font-size:2.1rem; margin-bottom:1rem;">¿Qué es la evaluación hídrica?</h1>
+      <span class="etiqueta-seccion">Huella hídrica</span>
+      <h1 class="titulo-evaluacion">¿Qué es la evaluación hídrica?</h1>
       <p style="margin-bottom:1rem;">La evaluación de la huella hídrica es el proceso mediante el cual se analiza en detalle dónde, cuándo y cómo se genera el consumo de agua de una persona, producto u organización, y qué tan sostenible es ese consumo frente a la disponibilidad real del recurso en la región.</p>
       <p style="margin-bottom:1rem;">A diferencia del simple cálculo de litros consumidos, la evaluación considera el contexto: no es lo mismo usar 1,000 litros en una zona con abundancia de agua que en una zona de estrés hídrico severo.</p>
-      <p>Nuestra <a href="../herramientas/evaluacion-huella.html" style="color:var(--azul-principal); font-weight:700;">herramienta de evaluación</a> te ayuda a interpretar tus resultados y a priorizar las acciones con mayor impacto.</p>
+      <p>Nuestra <a href="../herramientas/evaluacion-huella.html" class="enlace-destacado">herramienta de evaluación</a> te ayuda a interpretar tus resultados y a priorizar las acciones con mayor impacto.</p>
     </div>
   </div>
 </section>
@@ -57,12 +121,29 @@
   <div class="contenedor">
     <div class="titulo-seccion">
       <h2>Etapas de una evaluación hídrica</h2>
+      <p>Metodología estándar en cuatro fases para diagnosticar y reducir el impacto sobre el agua.</p>
     </div>
     <div class="grid-4">
-      <div class="tarjeta-stat"><div class="numero">1</div><p>Definir el alcance: personal, producto u organización.</p></div>
-      <div class="tarjeta-stat"><div class="numero">2</div><p>Medir la huella azul, verde y gris involucradas.</p></div>
-      <div class="tarjeta-stat"><div class="numero">3</div><p>Evaluar la sostenibilidad frente al contexto local.</p></div>
-      <div class="tarjeta-stat"><div class="numero">4</div><p>Formular una estrategia de respuesta y reducción.</p></div>
+      <div class="tarjeta-stat">
+        <span class="paso-etiqueta">Fase 1</span>
+        <div class="numero">1</div>
+        <p>Definir el alcance: personal, producto u organización.</p>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="paso-etiqueta">Fase 2</span>
+        <div class="numero">2</div>
+        <p>Medir la huella azul, verde y gris involucradas.</p>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="paso-etiqueta">Fase 3</span>
+        <div class="numero">3</div>
+        <p>Evaluar la sostenibilidad frente al contexto local.</p>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="paso-etiqueta">Fase 4</span>
+        <div class="numero">4</div>
+        <p>Formular una estrategia de respuesta y reducción.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -115,7 +196,7 @@
     </div>
   </div>
   <div class="footer-inferior">
-    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+    <p>© 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
   </div>
 </footer>
 

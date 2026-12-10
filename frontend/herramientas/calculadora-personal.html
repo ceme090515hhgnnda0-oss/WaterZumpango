@@ -5,6 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora de huella hídrica personal | Waterzumpango</title>
 <link rel="stylesheet" href="../css/styles.css">
+
+<style>
+  .calc-badge-superior {
+    display: inline-block;
+    background: var(--celeste-fondo);
+    color: var(--azul-principal);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.3px;
+  }
+
+  .panel-calculadora {
+    max-width: 840px;
+    padding: 2.5rem;
+    border: 1px solid #e1eff5;
+  }
+
+  .bloque-calc {
+    background: #f8fcfe;
+    border: 1px solid #dcecf3;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .bloque-calc.indirecto {
+    background: #f5fbf8;
+    border-color: #d3eee3;
+  }
+
+  .bloque-calc-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--azul-profundo);
+    margin-bottom: 0.3rem;
+  }
+
+  .bloque-calc-desc {
+    font-size: 0.9rem;
+    color: #60727c;
+    margin-bottom: 1.3rem;
+  }
+
+  .input-con-unidad {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-con-unidad input {
+    padding-right: 5.5rem;
+    font-weight: 600;
+    color: var(--azul-profundo);
+    background: var(--blanco);
+  }
+
+  .bloque-calc select {
+    font-weight: 600;
+    color: var(--azul-profundo);
+    background: var(--blanco);
+    cursor: pointer;
+  }
+
+  .unidad-tag {
+    position: absolute;
+    right: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    background: var(--celeste-fondo);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .dato-referencia {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    color: #5c707a;
+  }
+
+  .nota-metodologia {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    background: var(--celeste-fondo);
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: var(--azul-profundo);
+    margin-bottom: 1.5rem;
+  }
+
+  .tarjeta-siguiente-paso {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 2.2rem;
+    max-width: 760px;
+    margin: 0 auto;
+    border-top: 4px solid var(--verde-accion);
+  }
+
+  /* Compatibilidad con Modo Oscuro */
+  body.modo-oscuro .calc-badge-superior {
+    background: #1e3a5f;
+    color: #7dd3fc;
+  }
+
+  body.modo-oscuro .panel-calculadora {
+    border-color: #263548;
+  }
+
+  body.modo-oscuro .bloque-calc,
+  body.modo-oscuro .bloque-calc.indirecto {
+    background: #111c2b;
+    border-color: #263548;
+  }
+
+  body.modo-oscuro .bloque-calc-titulo {
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .bloque-calc-desc,
+  body.modo-oscuro .dato-referencia {
+    color: #94a3b8;
+  }
+
+  body.modo-oscuro .unidad-tag {
+    background: #1e293b;
+    color: #38bdf8;
+  }
+
+  body.modo-oscuro .nota-metodologia {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+
+  body.modo-oscuro .tarjeta-siguiente-paso {
+    background: #162232;
+    color: #e2e8f0;
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +183,8 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="../login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="../registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="../login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="../registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
@@ -43,47 +193,88 @@
 <section class="seccion">
   <div class="contenedor">
     <div class="titulo-seccion">
-      <h1 style="color:var(--azul-profundo); font-size:2rem;">Calculadora de huella hídrica personal</h1>
-      <p>Mide en minutos cuánta agua consumes al día con tus hábitos en casa. Si inicias sesión, guardamos tu historial.</p>
+      <span class="calc-badge-superior">Herramienta Interactiva • Cálculo Rápido Diario</span>
+      <h1 style="color:var(--azul-profundo); font-size:2.1rem; margin-bottom:0.6rem;">Calculadora de huella hídrica personal</h1>
+      <p>Mide en minutos cuánta agua consumes al día a partir de tus hábitos domésticos y tu alimentación. Si inicias sesión, guardamos tu historial.</p>
     </div>
 
     <form id="form-calc-personal" class="panel-calculadora">
-      <div class="fila-campos">
-        <div class="campo">
-          <label for="minutosDucha">Minutos promedio por ducha</label>
-          <input type="number" id="minutosDucha" name="minutosDucha" min="0" step="1" value="8" required>
-          <span class="mensaje-error"></span>
+      <!-- BLOQUE 1: CONSUMO DIRECTO -->
+      <div class="bloque-calc">
+        <div class="bloque-calc-titulo">🚿 1. Consumo directo en casa</div>
+        <p class="bloque-calc-desc">Agua potable que utilizas directamente en tus rutinas diarias y semanales.</p>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="minutosDucha">Minutos promedio por ducha</label>
+            <div class="input-con-unidad">
+              <input type="number" id="minutosDucha" name="minutosDucha" min="0" max="60" step="1" value="8" required>
+              <span class="unidad-tag">min</span>
+            </div>
+            <small class="dato-referencia">Referencia: ~12 litros por minuto en regadera estándar.</small>
+            <span class="mensaje-error"></span>
+          </div>
+
+          <div class="campo">
+            <label for="duchasDia">Duchas por día</label>
+            <div class="input-con-unidad">
+              <input type="number" id="duchasDia" name="duchasDia" min="0" max="10" step="1" value="1" required>
+              <span class="unidad-tag">al día</span>
+            </div>
+            <small class="dato-referencia">Una ducha de 8 min equivale a ~96 litros de agua.</small>
+            <span class="mensaje-error"></span>
+          </div>
         </div>
-        <div class="campo">
-          <label for="duchasDia">Duchas por día</label>
-          <input type="number" id="duchasDia" name="duchasDia" min="0" step="1" value="1" required>
-          <span class="mensaje-error"></span>
+
+        <div class="fila-campos">
+          <div class="campo" style="margin-bottom:0;">
+            <label for="vecesInodoro">Descargas de inodoro al día</label>
+            <div class="input-con-unidad">
+              <input type="number" id="vecesInodoro" name="vecesInodoro" min="0" max="30" step="1" value="5" required>
+              <span class="unidad-tag">veces/día</span>
+            </div>
+            <small class="dato-referencia">Referencia: ~7.5 litros por descarga promedio.</small>
+            <span class="mensaje-error"></span>
+          </div>
+
+          <div class="campo" style="margin-bottom:0;">
+            <label for="cargasLavadora">Cargas de lavadora por semana</label>
+            <div class="input-con-unidad">
+              <input type="number" id="cargasLavadora" name="cargasLavadora" min="0" max="20" step="1" value="3" required>
+              <span class="unidad-tag">cargas/sem</span>
+            </div>
+            <small class="dato-referencia">Referencia: ~65 litros por ciclo completo de lavado.</small>
+            <span class="mensaje-error"></span>
+          </div>
         </div>
       </div>
 
-      <div class="fila-campos">
-        <div class="campo">
-          <label for="vecesInodoro">Descargas de inodoro al día</label>
-          <input type="number" id="vecesInodoro" name="vecesInodoro" min="0" step="1" value="5" required>
-          <span class="mensaje-error"></span>
-        </div>
-        <div class="campo">
-          <label for="cargasLavadora">Cargas de lavadora por semana</label>
-          <input type="number" id="cargasLavadora" name="cargasLavadora" min="0" step="1" value="3" required>
-          <span class="mensaje-error"></span>
+      <!-- BLOQUE 2: CONSUMO INDIRECTO -->
+      <div class="bloque-calc indirecto">
+        <div class="bloque-calc-titulo">🥗 2. Huella hídrica por alimentación</div>
+        <p class="bloque-calc-desc">La producción de alimentos representa cerca del 70% del consumo de agua dulce mundial.</p>
+
+        <div class="campo" style="margin-bottom:0;">
+          <label for="dietaSemana">¿Cómo describirías tu dieta semanal?</label>
+          <select id="dietaSemana" name="dietaSemana">
+            <option value="vegetariana">Vegetariana / baja en carne (~1,800 L/día en agua virtual)</option>
+            <option value="mixta" selected>Mixta — carne algunas veces por semana (~3,400 L/día en agua virtual)</option>
+            <option value="alta_carne">Alto consumo de carne roja (~5,200 L/día en agua virtual)</option>
+          </select>
+          <small class="dato-referencia">Producir 1 kg de carne de res requiere ~15,400 litros de agua, frente a ~1,800 litros de los cereales.</small>
         </div>
       </div>
 
-      <div class="campo">
-        <label for="dietaSemana">¿Cómo describirías tu dieta?</label>
-        <select id="dietaSemana" name="dietaSemana">
-          <option value="vegetariana">Vegetariana / baja en carne</option>
-          <option value="mixta" selected>Mixta (carne algunas veces por semana)</option>
-          <option value="alta_carne">Alto consumo de carne roja</option>
-        </select>
+      <div class="nota-metodologia">
+        <span>ℹ️</span>
+        <div>
+          <strong>Dato de referencia:</strong> La Organización Mundial de la Salud (OMS) recomienda entre <strong>50 y 100 litros/día</strong> de agua directa por persona para cubrir necesidades básicas e higiene.
+        </div>
       </div>
 
-      <button type="submit" class="btn btn-primario" style="width:100%;">Calcular mi huella hídrica</button>
+      <button type="submit" class="btn btn-primario" style="width:100%; font-size:1.05rem; padding:1rem;">
+        💧 Calcular mi huella hídrica
+      </button>
     </form>
 
     <div id="resultado-form-calc-personal" class="resultado-calculadora panel-calculadora"></div>
@@ -92,9 +283,11 @@
 
 <section class="seccion seccion-alt">
   <div class="contenedor texto-centrado">
-    <h2 style="color:var(--azul-profundo); margin-bottom:1rem;">¿Quieres un análisis más completo?</h2>
-    <p style="max-width:600px; margin:0 auto 1.5rem;">Nuestra calculadora ampliada también considera tu alimentación detallada y tus hábitos de consumo de ropa.</p>
-    <a href="calculadora-ampliada.html" class="btn btn-outline">Ir a la calculadora ampliada</a>
+    <div class="tarjeta-siguiente-paso">
+      <h2 style="color:var(--azul-profundo); margin-bottom:0.8rem;">¿Quieres un análisis más detallado?</h2>
+      <p style="max-width:580px; margin:0 auto 1.5rem;">Nuestra calculadora ampliada desglosa el uso de lavavajillas, porciones exactas de carne roja y compras mensuales de ropa.</p>
+      <a href="calculadora-ampliada.html" class="btn btn-outline">Ir a la calculadora ampliada</a>
+    </div>
   </div>
 </section>
 
@@ -138,7 +331,7 @@
     </div>
   </div>
   <div class="footer-inferior">
-    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+    <p>© 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
   </div>
 </footer>
 

@@ -5,6 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¿Qué es una huella hídrica? | Waterzumpango</title>
 <link rel="stylesheet" href="../css/styles.css">
+
+<style>
+  .etiqueta-seccion {
+    display: inline-block;
+    background: var(--celeste-fondo);
+    color: var(--azul-principal);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+  }
+
+  .titulo-que-es {
+    color: var(--azul-profundo);
+    font-size: 2.1rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .imagen-destacada {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+
+  .icono-huella {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .titulo-tipo-huella {
+    color: var(--azul-profundo);
+    margin: 0.5rem 0;
+    font-size: 1.25rem;
+  }
+
+  /* Compatibilidad con Modo Oscuro (Cookie) */
+  body.modo-oscuro .etiqueta-seccion {
+    background-color: #1e3a5f;
+    color: #7dd3fc;
+  }
+
+  body.modo-oscuro .titulo-que-es,
+  body.modo-oscuro .titulo-tipo-huella {
+    color: #38bdf8;
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +84,8 @@
       </li>
     </ul>
     <div class="nav-auth">
-      <a href="../login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
-      <a href="../registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+      <a href="../login.html" class="btn btn-outline">Iniciar sesión</a>
+      <a href="../registro.html" class="btn btn-primario">Registrarte</a>
     </div>
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
   </nav>
@@ -43,14 +94,19 @@
 <section class="seccion">
   <div class="contenedor grid-2">
     <div>
-      <span class="etiqueta" style="margin-bottom:0.8rem;">Huella hídrica</span>
-      <h1 style="color:var(--azul-profundo); font-size:2.1rem; margin-bottom:1rem;">¿Qué es una huella hídrica?</h1>
+      <span class="etiqueta-seccion">Huella hídrica • Concepto fundamental</span>
+      <h1 class="titulo-que-es">¿Qué es una huella hídrica?</h1>
       <p style="margin-bottom:1rem;">La huella hídrica es un indicador que mide el volumen total de agua dulce usado para producir los bienes y servicios que consume una persona, empresa o país. Incluye tanto el agua que usamos directamente en casa como la que se usa "detrás de cámaras" para fabricar alimentos, ropa y otros productos.</p>
       <p style="margin-bottom:1rem;">Se divide en tres componentes principales: la huella <strong>azul</strong> (agua superficial y subterránea), la huella <strong>verde</strong> (agua de lluvia usada en la agricultura) y la huella <strong>gris</strong> (agua necesaria para diluir la contaminación generada).</p>
       <p>Conocer tu huella hídrica es el primer paso para tomar decisiones de consumo más conscientes y sostenibles.</p>
       <a href="../herramientas/calculadora-personal.html" class="btn btn-primario" style="margin-top:1.5rem;">Calcula tu huella hídrica</a>
     </div>
-    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop" alt="Gota de agua cayendo sobre superficie" style="border-radius: var(--radio); box-shadow: var(--sombra);">
+    <img
+      class="imagen-destacada"
+      src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop"
+      alt="Gota de agua cayendo sobre superficie"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230e7bb2%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2228%22%3E%F0%9F%92%A7 Huella H%C3%ADdrica%3C/text%3E%3C/svg%3E';"
+    >
   </div>
 </section>
 
@@ -58,21 +114,22 @@
   <div class="contenedor">
     <div class="titulo-seccion">
       <h2>Los tres tipos de huella hídrica</h2>
+      <p>Clasificación internacional establecida por la Water Footprint Network para medir el origen y el impacto del agua utilizada.</p>
     </div>
     <div class="grid-3">
       <div class="tarjeta-stat" style="border-top-color:#0e7bb2;">
-        <p style="font-size:2rem;">🔵</p>
-        <h3 style="color:var(--azul-profundo); margin:0.5rem 0;">Azul</h3>
+        <p class="icono-huella">🔵</p>
+        <h3 class="titulo-tipo-huella">Huella Azul</h3>
         <p>Agua superficial y subterránea consumida en procesos de producción e irrigación.</p>
       </div>
       <div class="tarjeta-stat" style="border-top-color:#1fa37a;">
-        <p style="font-size:2rem;">🟢</p>
-        <h3 style="color:var(--azul-profundo); margin:0.5rem 0;">Verde</h3>
+        <p class="icono-huella">🟢</p>
+        <h3 class="titulo-tipo-huella">Huella Verde</h3>
         <p>Agua de lluvia almacenada en el suelo, usada principalmente en agricultura.</p>
       </div>
       <div class="tarjeta-stat" style="border-top-color:#7a7a7a;">
-        <p style="font-size:2rem;">⚪</p>
-        <h3 style="color:var(--azul-profundo); margin:0.5rem 0;">Gris</h3>
+        <p class="icono-huella">⚪</p>
+        <h3 class="titulo-tipo-huella">Huella Gris</h3>
         <p>Volumen de agua necesario para asimilar la contaminación generada por un proceso.</p>
       </div>
     </div>
@@ -127,7 +184,7 @@
     </div>
   </div>
   <div class="footer-inferior">
-    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+    <p>© 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
   </div>
 </footer>
 
