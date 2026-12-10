@@ -63,7 +63,7 @@ cp .env.example .env     # edita tus credenciales de MySQL y un JWT_SECRET largo
 npm run dev
 ```
 
-Servidor en `http://localhost:4000`. Prueba rápida: `GET http://localhost:4000/api/salud`.
+Servidor en `http://https://waterzumpango-9yg8.onrender.com/:4000`. Prueba rápida: `GET http://https://waterzumpango-9yg8.onrender.com/:4000/api/salud`.
 
 ## 3. Frontend — SPA en React (entregable principal)
 
@@ -74,7 +74,7 @@ cp .env.example .env     # VITE_API_URL debe apuntar a tu backend
 npm run dev
 ```
 
-Abre `http://localhost:5173`. Incluye: **sesión real por cookie httpOnly** (sobrevive a refrescar la página), cookie "recordarme" para precargar tu correo, modo oscuro persistente, accesibilidad (aria-label, foco visible, "saltar al contenido"), loaders amigables y validación regex en vivo.
+Abre `http://https://waterzumpango-9yg8.onrender.com/:5173`. Incluye: **sesión real por cookie httpOnly** (sobrevive a refrescar la página), cookie "recordarme" para precargar tu correo, modo oscuro persistente, accesibilidad (aria-label, foco visible, "saltar al contenido"), loaders amigables y validación regex en vivo.
 
 ### Las 3 "web apps" con CRUD completo + filtros
 

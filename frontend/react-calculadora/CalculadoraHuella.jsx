@@ -15,7 +15,7 @@
 
 import { useState } from 'react';
 
-const API_URL = 'http://localhost:4000/api/calculadora/personal';
+const API_URL = 'http://https://waterzumpango-9yg8.onrender.com/:4000/api/calculadora/personal';
 
 const VALORES_INICIALES = {
   minutosDucha: 8,

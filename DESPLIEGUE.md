@@ -1,6 +1,6 @@
 # Despliegue público (hosting real) — Plataforma Waterzumpango
 
-Este documento cubre el criterio "Publicación y Hosting" de la matriz de evaluación: que el sitio esté alojado en un hosting público real, con dominio funcional, y no solo corriendo en `localhost`.
+Este documento cubre el criterio "Publicación y Hosting" de la matriz de evaluación: que el sitio esté alojado en un hosting público real, con dominio funcional, y no solo corriendo en `https://waterzumpango-9yg8.onrender.com/`.
 
 > **Importante y honesto:** estos pasos requieren crear cuentas gratuitas tuyas (GitHub, Render, Vercel, etc.) y ejecutarlos desde tu computadora o la del equipo. Yo dejé el proyecto 100% listo y configurado para que el despliegue sea lo más directo posible (archivos `render.yaml`, `Procfile`, `vercel.json` ya incluidos), pero la publicación en sí la deben completar ustedes, porque necesita sus propias credenciales y no puede hacerse desde este chat.
 
@@ -73,5 +73,5 @@ Por seguridad, **ningún usuario puede volverse administrador por sí mismo** (n
 
 Antes de presentar, confirma que:
 - [ ] La URL del frontend carga sin estar tu computadora encendida como servidor (ábrela desde el celular con datos móviles, por ejemplo).
-- [ ] El login/registro funciona en la URL pública (no solo en localhost).
+- [ ] El login/registro funciona en la URL pública (no solo en https://waterzumpango-9yg8.onrender.com/).
 - [ ] `https://TU-BACKEND.onrender.com/api/salud` responde correctamente.

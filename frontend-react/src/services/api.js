@@ -8,7 +8,7 @@
 // peticiones se mandan con `credentials: 'include'` para que el navegador la
 // adjunte automáticamente — no hace falta guardar ni mandar el token a mano.
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://https://waterzumpango-9yg8.onrender.com/:4000/api';
 
 async function peticion(ruta, metodo = 'GET', datos = null) {
   let respuesta;

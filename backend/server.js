@@ -28,7 +28,7 @@ app.use(cabecerasSeguras);
 // de sesión (ww_token); por eso el origin NUNCA puede ser '*' cuando se usan
 // credenciales: debe ser la URL exacta del frontend.
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: process.env.FRONTEND_URL || 'http://https://waterzumpango-9yg8.onrender.com/:5173',
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -70,6 +70,6 @@ process.on('unhandledRejection', (error) => logger.error('Promesa rechazada sin 
 const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, async () => {
-  logger.info(`Servidor Waterzumpango escuchando en http://localhost:${PORT}`);
+  logger.info(`Servidor Waterzumpango escuchando en http://https://waterzumpango-9yg8.onrender.com/:${PORT}`);
   await verificarConexion();
 });
