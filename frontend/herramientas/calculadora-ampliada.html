@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de huella hídrica ampliada | Waterzumpango</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header class="header">
+  <nav class="navbar contenedor">
+    <a href="../index.html" class="logo"><span class="logo-icono">💧</span> Waterzumpango</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../sobre-nosotros.html">Sobre nosotros</a></li>
+      <li class="tiene-submenu">
+        <a href="../huella-hidrica/que-es.html">Huella hídrica ▾</a>
+        <ul class="submenu">
+          <li><a href="../huella-hidrica/que-es.html">¿Qué es una huella hídrica?</a></li>
+          <li><a href="../huella-hidrica/evaluacion.html">¿Qué es la evaluación hídrica?</a></li>
+          <li><a href="../huella-hidrica/glosario.html">Glosario</a></li>
+          <li><a href="../huella-hidrica/preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+        </ul>
+      </li>
+      <li class="tiene-submenu">
+        <a href="calculadora-ampliada.html" class="activo">Herramientas interactivas ▾</a>
+        <ul class="submenu">
+          <li><a href="calculadora-personal.html">Calculadora personal</a></li>
+          <li><a href="calculadora-ampliada.html">Calculadora ampliada</a></li>
+          <li><a href="evaluacion-huella.html">Herramienta de evaluación</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-auth">
+      <a href="../login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
+      <a href="../registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+  </nav>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h1 style="color:var(--azul-profundo); font-size:2rem;">Calculadora de huella hídrica ampliada</h1>
+      <p>Incluye tu consumo directo en casa y tu consumo indirecto a través de alimentación y ropa.</p>
+    </div>
+
+    <form id="form-calc-ampliada" class="panel-calculadora">
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="minutosDucha2">Minutos promedio por ducha</label>
+          <input type="number" id="minutosDucha2" name="minutosDucha" min="0" step="1" value="8" required>
+          <span class="mensaje-error"></span>
+        </div>
+        <div class="campo">
+          <label for="duchasDia2">Duchas por día</label>
+          <input type="number" id="duchasDia2" name="duchasDia" min="0" step="1" value="1" required>
+          <span class="mensaje-error"></span>
+        </div>
+      </div>
+
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="vecesInodoro2">Descargas de inodoro al día</label>
+          <input type="number" id="vecesInodoro2" name="vecesInodoro" min="0" step="1" value="5" required>
+          <span class="mensaje-error"></span>
+        </div>
+        <div class="campo">
+          <label for="cargasLavadora2">Cargas de lavadora por semana</label>
+          <input type="number" id="cargasLavadora2" name="cargasLavadora" min="0" step="1" value="3" required>
+          <span class="mensaje-error"></span>
+        </div>
+      </div>
+
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="cargasLavavajillas">Cargas de lavavajillas por semana</label>
+          <input type="number" id="cargasLavavajillas" name="cargasLavavajillas" min="0" step="1" value="2" required>
+          <span class="mensaje-error"></span>
+        </div>
+        <div class="campo">
+          <label for="porcionesCarneSemana">Porciones de carne roja por semana</label>
+          <input type="number" id="porcionesCarneSemana" name="porcionesCarneSemana" min="0" step="1" value="3" required>
+          <span class="mensaje-error"></span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="prendasRopaMes">Prendas de ropa nuevas que compras al mes</label>
+        <input type="number" id="prendasRopaMes" name="prendasRopaMes" min="0" step="1" value="1" required>
+        <small>El agua "virtual" usada en la fabricación de textiles es una de las huellas indirectas más grandes.</small>
+        <span class="mensaje-error"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primario" style="width:100%;">Calcular mi huella hídrica ampliada</button>
+    </form>
+
+    <div id="resultado-form-calc-ampliada" class="resultado-calculadora panel-calculadora"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="contenedor footer-grid">
+    <div>
+      <div class="footer-logo"><span class="logo-icono">💧</span> Waterzumpango</div>
+      <p>Red de organizaciones, profesionales en huella hídrica y donantes trabajando por el uso responsable del agua.</p>
+      <div class="redes">
+        <a href="https://instagram.com" target="_blank" rel="noopener">IG</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener">TT</a>
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+    <div>
+      <h4>Huella hídrica</h4>
+      <ul>
+        <li><a href="../huella-hidrica/que-es.html">¿Qué es?</a></li>
+        <li><a href="../huella-hidrica/evaluacion.html">Evaluación hídrica</a></li>
+        <li><a href="../huella-hidrica/glosario.html">Glosario</a></li>
+        <li><a href="../huella-hidrica/preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Herramientas</h4>
+      <ul>
+        <li><a href="calculadora-personal.html">Calculadora personal</a></li>
+        <li><a href="calculadora-ampliada.html">Calculadora ampliada</a></li>
+        <li><a href="evaluacion-huella.html">Evaluación</a></li>
+        <li><a href="../index.html">Inicio</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Boletín semanal</h4>
+      <p>Recibe consejos de ahorro de agua directo en tu correo.</p>
+      <form id="form-boletin" class="form-boletin">
+        <input type="email" placeholder="tu@correo.com" required>
+        <button type="submit">Suscribirme</button>
+      </form>
+      <p class="mensaje-boletin" style="margin-top:0.6rem; font-size:0.85rem;"></p>
+    </div>
+  </div>
+  <div class="footer-inferior">
+    <p>&copy; 2026 Waterzumpango. Todos los derechos reservados. <a href="#">Aviso de privacidad</a> | <a href="#">Términos de uso</a></p>
+  </div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/calculadora.js"></script>
+</body>
+</html>

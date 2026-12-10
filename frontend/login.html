@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión | Waterzumpango</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="header">
+  <nav class="navbar contenedor">
+    <a href="index.html" class="logo"><span class="logo-icono">💧</span> Waterzumpango</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+      <li class="tiene-submenu">
+        <a href="huella-hidrica/que-es.html">Huella hídrica ▾</a>
+        <ul class="submenu">
+          <li><a href="huella-hidrica/que-es.html">¿Qué es una huella hídrica?</a></li>
+          <li><a href="huella-hidrica/evaluacion.html">¿Qué es la evaluación hídrica?</a></li>
+          <li><a href="huella-hidrica/glosario.html">Glosario</a></li>
+          <li><a href="huella-hidrica/preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+        </ul>
+      </li>
+      <li class="tiene-submenu">
+        <a href="herramientas/calculadora-personal.html">Herramientas interactivas ▾</a>
+        <ul class="submenu">
+          <li><a href="herramientas/calculadora-personal.html">Calculadora personal</a></li>
+          <li><a href="herramientas/calculadora-ampliada.html">Calculadora ampliada</a></li>
+          <li><a href="herramientas/evaluacion-huella.html">Herramienta de evaluación</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-auth">
+      <a href="login.html" class="btn btn-outline" style="padding:0.5rem 1.1rem;">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-primario" style="padding:0.5rem 1.1rem;">Registrarte</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+  </nav>
+</header>
+
+<div class="auth-wrapper">
+  <div class="auth-caja">
+    <h1>Inicia sesión</h1>
+    <p>Accede para guardar tu historial de huella hídrica y seguir tu progreso.</p>
+
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="login-email">Correo electrónico</label>
+        <input type="email" id="login-email" name="email" placeholder="tu@correo.com" required>
+        <span class="mensaje-error"></span>
+      </div>
+      <div class="campo">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+        <span class="mensaje-error"></span>
+      </div>
+
+      <p class="mensaje-error-general mensaje-error" style="margin-bottom:1rem;"></p>
+      <p class="mensaje-exito"></p>
+
+      <button type="submit" class="btn btn-primario" style="width:100%;">Iniciar sesión</button>
+    </form>
+
+    <p class="auth-pie">¿Aún no tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

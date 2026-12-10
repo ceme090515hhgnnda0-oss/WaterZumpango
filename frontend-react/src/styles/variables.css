@@ -1,0 +1,35 @@
+/* variables.css — Paleta de la plataforma, en modo claro y modo oscuro.
+   El modo oscuro representa "el agua de noche": tonos profundos, casi oceánicos. */
+
+:root {
+  --azul-profundo: #063a5e;
+  --azul-principal: #0e7bb2;
+  --azul-claro: #67c6e3;
+  --celeste-fondo: #eaf7fb;
+  --verde-accion: #1fa37a;
+  --verde-accion-hover: #178a67;
+  --gris-texto: #3b4a52;
+  --superficie: #ffffff;
+  --fondo: #ffffff;
+  --borde: #cfe3ec;
+  --sombra: 0 4px 16px rgba(6, 58, 94, 0.12);
+  --radio: 12px;
+  --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color-scheme: light;
+}
+
+/* Modo oscuro: profundidades oceánicas */
+[data-tema="oscuro"] {
+  --azul-profundo: #e7f3fa;
+  --azul-principal: #4cc3f0;
+  --azul-claro: #1b4f63;
+  --celeste-fondo: #0c2233;
+  --verde-accion: #28c793;
+  --verde-accion-hover: #22a87c;
+  --gris-texto: #c9dbe3;
+  --superficie: #0f2b40;
+  --fondo: #081b2b;
+  --borde: #1d3f52;
+  --sombra: 0 4px 20px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
